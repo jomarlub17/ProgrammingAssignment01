@@ -30,6 +30,10 @@ public class HardwareTicket extends Ticket {
     @Override
     public int urgencyScore() {
         // TODO #2
-        return -1;
+        int score = getPriority()*10 + getDaysOpen()*2
+                + (labCritical ? 20 : 0)
+                + Math.min(affectedUsers, 30)
+                +(deviceType.equalsIgnoreCase("Printer") ? 5 : 0);
+        return score;
     }
 }
